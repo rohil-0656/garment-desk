@@ -21,3 +21,6 @@ prisma/test.db*
 # Local only: old version snapshot and design tool state
 archive/
 .superdesign/
+
+# Private notes on security status: keep off GitHub
+SECURITY-CHECKLIST.md
