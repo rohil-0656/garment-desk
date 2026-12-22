@@ -51,6 +51,7 @@
     "next": {
       "postcss": "^8.5.33"
     },
-    "deepmerge-ts": "^8.0.0"
+    "deepmerge-ts": "^8.0.0",
+    "effect": "^3.22.6"
   }
 }

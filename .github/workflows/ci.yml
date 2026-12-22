@@ -64,6 +64,9 @@ jobs:
 
   codeql:
     name: Code scanning
+    # GitHub only accepts scan results from public repositories, or private ones with paid Code Security.
+    # Skipped while this repository is private; it switches itself on if that changes.
+    if: ${{ github.event.repository.private == false }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
