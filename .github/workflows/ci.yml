@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Run by hand from the Actions tab. The secret scan then covers the whole history, not just the last push.
+  workflow_dispatch:
 
 permissions:
   contents: read
