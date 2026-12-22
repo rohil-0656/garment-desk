@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/*
+ * Two looks, one set of names.
+ *   Light, "Pattern room": cool paper, white panels, hairline borders, one deep teal-green.
+ *   Dark, "Night shift":  graphite panels, one amber signal colour.
+ * Screens only use the names below (bg-surface, text-muted, border-line, bg-brand ...),
+ * so every screen follows the theme chosen in the sidebar. <html data-theme> is set from a cookie.
+ */
+:root {
+  --c-page: #f4f5f7;
+  --c-surface: #ffffff;
+  --c-raised: #f0f1f4;
+  --c-rail: #ffffff;
+  --c-line: #dfe2e8;
+  --c-ink: #14171f;
+  --c-muted: #5a6172;
+
+  --c-brand: #0b6e5e;
+  --c-brand-strong: #095748;
+  --c-on-brand: #ffffff;
+  --c-brand-tint: #e3f2ee;
+  --c-link: #0b6e5e;
+  --c-progress: #0b6e5e;
+
+  --c-nav-active-bg: #e3f2ee;
+  --c-nav-active-ink: #0b6e5e;
+  --nav-active-bar: 0px;
+
+  --c-danger: #b3261e;
+  --c-danger-bg: #fde8e6;
+  --c-warn: #8f5500;
+  --c-warn-bg: #fff3d6;
+  --c-ok: #1b7a43;
+  --c-ok-bg: #e2f4e9;
+  --c-info: #1d5fa8;
+  --c-info-bg: #e4eefa;
+  --c-plum: #6b3fa0;
+  --c-plum-bg: #efe8fa;
+  --c-rust: #a3470a;
+  --c-rust-bg: #fdebdd;
+  --c-aqua: #0f6f68;
+  --c-aqua-bg: #ddf3f0;
+
+  --f-sans: var(--font-plex);
+  --f-display: var(--font-plex);
+  --f-num: var(--font-plex-mono);
+  --r-control: 6px;
+  --r-panel: 10px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --c-page: #0f1216;
+  --c-surface: #171b21;
+  --c-raised: #1e232b;
+  --c-rail: #0b0e12;
+  --c-line: #2a313b;
+  --c-ink: #e8ecf1;
+  --c-muted: #98a2b3;
+
+  --c-brand: #ffb224;
+  --c-brand-strong: #ffc552;
+  --c-on-brand: #1a1200;
+  --c-brand-tint: #2a2313;
+  --c-link: #ffb224;
+  --c-progress: #3dd68c;
+
+  --c-nav-active-bg: #1e232b;
+  --c-nav-active-ink: #e8ecf1;
+  --nav-active-bar: 2px;
+
+  --c-danger: #ff6b5e;
+  --c-danger-bg: #33191a;
+  --c-warn: #ffb224;
+  --c-warn-bg: #2a2313;
+  --c-ok: #3dd68c;
+  --c-ok-bg: #12291e;
+  --c-info: #6cb6ff;
+  --c-info-bg: #14243a;
+  --c-plum: #b79cff;
+  --c-plum-bg: #231c38;
+  --c-rust: #ffa05c;
+  --c-rust-bg: #2e1d12;
+  --c-aqua: #4fd1c5;
+  --c-aqua-bg: #10292a;
+
+  --f-sans: var(--font-inter);
+  --f-display: var(--font-grotesk);
+  --f-num: var(--font-inter);
+  --r-control: 8px;
+  --r-panel: 8px;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-rail: var(--c-rail);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-brand: var(--c-brand);
+  --color-brand-deep: var(--c-brand-strong);
+  --color-brand-mist: var(--c-brand-tint);
+  --color-on-brand: var(--c-on-brand);
+  --color-link: var(--c-link);
+  --color-progress: var(--c-progress);
+  --color-danger: var(--c-danger);
+  --color-danger-bg: var(--c-danger-bg);
+  --color-warn: var(--c-warn);
+  --color-warn-bg: var(--c-warn-bg);
+  --color-ok: var(--c-ok);
+  --color-ok-bg: var(--c-ok-bg);
+  --color-info: var(--c-info);
+  --color-info-bg: var(--c-info-bg);
+  --color-plum: var(--c-plum);
+  --color-plum-bg: var(--c-plum-bg);
+  --color-rust: var(--c-rust);
+  --color-rust-bg: var(--c-rust-bg);
+  --color-aqua: var(--c-aqua);
+  --color-aqua-bg: var(--c-aqua-bg);
+  --font-sans: var(--f-sans), "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--f-display), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--f-num), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius-lg: 4px;
+  --radius-xl: var(--r-control);
+  --radius-2xl: var(--r-panel);
+}
+
+body {
+  background: var(--c-page);
+  color: var(--c-ink);
+  font-size: 14px;
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-link);
+    outline-offset: 2px;
+  }
+  a,
+  button {
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+}
+
+@layer components {
+  /* Figures: order numbers, quantities, dates, money. Monospaced in light, tabular in dark. */
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 text-sm font-medium text-ink hover:bg-raised disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-danger {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-danger/40 bg-surface px-4 text-sm font-medium text-danger hover:bg-danger-bg;
+  }
+  .btn-sm {
+    @apply inline-flex min-h-8 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-[13px] font-medium text-ink hover:bg-raised;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-5;
+  }
+  .panel {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink outline-none placeholder:text-muted focus:border-brand focus:ring-1 focus:ring-brand;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-muted;
+  }
+  .th {
+    @apply px-3 py-2 text-left text-xs font-medium text-muted;
+  }
+  .td {
+    @apply border-t border-line px-3 py-2.5 text-[13px];
+    font-variant-numeric: tabular-nums;
+  }
+  .pill {
+    @apply inline-flex items-center rounded-lg px-2 py-0.5 text-xs font-medium capitalize;
+  }
+
+  .nav-link {
+    @apply flex shrink-0 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-muted hover:bg-raised hover:text-ink;
+  }
+  .nav-link[aria-current="page"] {
+    background: var(--c-nav-active-bg);
+    color: var(--c-nav-active-ink);
+    box-shadow: inset var(--nav-active-bar) 0 0 var(--c-brand);
+  }
+  .nav-heading {
+    @apply mb-1 mt-5 px-3 text-xs font-semibold text-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button {
+    transition: none;
+  }
+}

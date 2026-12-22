@@ -1,0 +1,23 @@
+node_modules
+.next
+out
+.env
+.env.local
+*.db
+*.db-journal
+next-env.d.ts
+*.tsbuildinfo
+prisma/test.db*
+
+.vercel
+.env*
+
+.superdesign/tmp/
+.tmp-pg
+
+# Safe template: names only, no values
+!.env.example
+
+# Local only: old version snapshot and design tool state
+archive/
+.superdesign/

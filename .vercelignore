@@ -1,0 +1,16 @@
+# Never upload secrets or local databases to Vercel. Production secrets live in Vercel env vars.
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+prisma/*.db
+prisma/*.db-journal
+node_modules
+.next
+tests/live
+.claude
+archive
+.superdesign
+.github
+.tmp-pg
